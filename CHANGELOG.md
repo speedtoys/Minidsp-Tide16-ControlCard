@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.6.3 - 2026-10-19
+
+Housekeeping from the HACS review - nothing the card does has changed.
+
+- **Unused images removed.**  `plate.png`, `plate-v2.png`, `dirac.png` and
+  `dirac-a.png` were shipped but never loaded; about 1.2 MB off every
+  install.  A layout of your own that still points at `plate-v2.png`
+  should move to `plate-v3.png`.
+- **Image licensing says what is true.**  README and `NOTICE` now state
+  where the non-original images come from - the plate from miniDSP's
+  Tide16 documentation images, the badges and glyphs carrying third-party
+  marks - and how a rights holder can ask for removal.  `sun.svg` is listed
+  as original work under MIT, beside the brand icon.
+- **The standby quotes are plain text.**  The idle-screen table in
+  `tide16-panel.js` was stored XOR-encoded; it is now a readable array of
+  the same 150 lines.
+
 ## v2.6.2 - 2026-09-30
 
 ### Firmware updates, checked hourly

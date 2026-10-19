@@ -122,7 +122,7 @@ as elements inside a `picture-elements` card, each framed by its own box.
 
 ```yaml
 type: picture-elements
-image: /tide16_static/plate-v2.png
+image: /tide16_static/plate-v3.png
 elements:
   - type: custom:tide16-bars
     style:
@@ -765,37 +765,36 @@ plainly even though v2 no longer depends on it.
 ### Image assets - what the MIT grant does NOT cover
 
 See [`NOTICE`](NOTICE) for the full statement.  In short: **the MIT
-license applies to the source code only** - `custom_components/tide16/**/*.py`,
-the card JS, `lovelace/`, `tools/`, and the brand icon.  It does not grant
-any rights in the image assets.  Every binary shipped in this repo is
-listed below.  With the one exception of the brand icon, none of them are
-original artwork, so treat the whole of
-`custom_components/tide16/frontend/` and `docs/` as excluded unless you
-have confirmed otherwise for the file you want.
+license covers the source code and the two pieces of original artwork** -
+`custom_components/tide16/**/*.py`, the card JS, `lovelace/`, `tools/`,
+the brand icon and `sun.svg`.  It grants no rights in the other images.
+
+Those depict the device this card controls and the formats it decodes.
+The front panel was built from miniDSP's Tide16 documentation images, and
+the badges and glyphs carry third-party marks.  Rights stay with their
+owners.  If you hold rights in any of them and want them removed,
+[open an issue](https://github.com/speedtoys/Minidsp-Tide16-ControlCard/issues)
+and they will be replaced.
 
 | File | What it is | Status |
 |---|---|---|
-| `custom_components/tide16/frontend/plate-v3.png` | The front-panel artwork as the hardware actually draws it - `plate-v2.png` with the "Program" and "Listening" labels painted out, since the shipping firmware shows neither | Depicts a miniDSP product.  **Excluded** |
-| `custom_components/tide16/frontend/badge-dolby-audio.png`, `…/badge-dolby-atmos.png`, `…/badge-dtsx.png` | The decoder lockups shown along the bottom strip, keyed to white on transparency | Third-party marks, provenance unconfirmed.  **Excluded** |
-| `custom_components/tide16/frontend/swu.png` | The firmware-update badge - circling arrows over a progress bar and "UPDATE", keyed from white to transparency | Provenance unconfirmed.  **Excluded** |
-| `custom_components/tide16/frontend/dirac-white.png` | The circled Dirac mark, in the white the hardware uses | Third-party mark, provenance unconfirmed.  **Excluded** |
-| `custom_components/tide16/frontend/plate-v2.png` | Front-panel artwork of the miniDSP Tide16, redrawn and stripped of its baked-in readings so live values can be painted back on | Depicts a miniDSP product.  **Excluded** |
-| `custom_components/tide16/frontend/plate.png` | The original photographic plate, superseded by `plate-v2.png` and kept only for history | Photograph of a miniDSP product.  **Excluded** |
-| `custom_components/tide16/frontend/dolby.png` | The Dolby double-D, used as the word "Dolby" in the profile heading.  Supplied by the repo owner; keyed off its background and recoloured here | Third-party mark, provenance unconfirmed.  **Excluded** |
-| `custom_components/tide16/frontend/dolby-atmos.png` | The Dolby Atmos lockup shown in the LCD when Atmos is decoding | Third-party mark, provenance unconfirmed.  **Excluded** |
-| `custom_components/tide16/frontend/dirac.png`, `custom_components/tide16/frontend/dirac-a.png` | The Dirac Live mark, lit when Dirac is engaged | Third-party mark, provenance unconfirmed.  **Excluded** |
-| `custom_components/tide16/frontend/bt.png` | The Bluetooth mark on the pairing control.  Supplied by the repo owner, background-stripped and recoloured here | Third-party mark, provenance unconfirmed.  **Excluded** |
-| `custom_components/tide16/frontend/reboot.png` | The reboot glyph.  Supplied by the repo owner as line art, recoloured and cropped here | Third-party icon art, provenance unconfirmed.  **Excluded** |
-| `custom_components/tide16/frontend/power.png` | The standby glyph, recoloured to match the reboot one | Provenance unconfirmed.  **Excluded** |
+| `custom_components/tide16/frontend/plate-v3.png` | The front-panel artwork, built from miniDSP's Tide16 documentation images, stripped of its baked-in readings so live values can be painted back on, and with the "Program" and "Listening" labels the shipping firmware never shows painted out | Derived from miniDSP material.  **Not MIT** |
+| `custom_components/tide16/frontend/badge-dolby-audio.png`, `…/badge-dolby-atmos.png`, `…/badge-dtsx.png` | The decoder lockups shown along the bottom strip, keyed to white on transparency | Dolby and DTS marks.  **Not MIT** |
+| `custom_components/tide16/frontend/dolby.png` | The Dolby double-D, used as the word "Dolby" in the profile heading, keyed off its background and recoloured | Dolby mark.  **Not MIT** |
+| `custom_components/tide16/frontend/dolby-atmos.png` | The Dolby Atmos lockup shown in the LCD when Atmos is decoding | Dolby mark.  **Not MIT** |
+| `custom_components/tide16/frontend/dirac-white.png` | The circled Dirac mark, in the white the hardware uses | Dirac mark.  **Not MIT** |
+| `custom_components/tide16/frontend/bt.png` | The Bluetooth mark on the pairing control, background-stripped and recoloured | Bluetooth SIG mark.  **Not MIT** |
+| `custom_components/tide16/frontend/swu.png` | The firmware-update badge - circling arrows over a progress bar and "UPDATE", keyed to transparency | Third-party art.  **Not MIT** |
+| `custom_components/tide16/frontend/reboot.png`, `…/power.png` | The reboot and standby glyphs, recoloured and cropped to match each other | Third-party icon art.  **Not MIT** |
+| `custom_components/tide16/frontend/sun.svg` | The sun glyph: a circle and eight rays, plain geometry | **Original work.  MIT, like the code** |
 | `custom_components/tide16/brand/icon.png`, `…/icon@2x.png` | The brand icon: a seven-bar level meter, drawn from scratch by `tools/make_brand_icon.py` in the card's own palette | **Original work.  MIT, like the code** |
-| `docs/screenshot.png` | A photograph-equivalent render of the running card | Contains every mark above.  **Excluded** |
+| `docs/screenshot.png` | A render of the running card | Contains every mark above.  **Not MIT** |
 
 Recolouring, cropping and background-stripping are edits, not authorship:
-nothing in that table became MIT by being processed here.  If you intend
-to redistribute this repo, or to ship it anywhere the above matters,
-either confirm each file's own licensing or replace it - the card reads
-every one of them from a path in the YAML, so substituting your own art
-is a one-line change per file.
+nothing in that table became MIT by being processed here.  To ship this
+card somewhere that matters, substitute your own art - the card reads
+every image from a path in the YAML, so that is a one-line change per
+file.
 
 The names miniDSP, Tide16, Dolby, Dolby Atmos, DTS:X, DIRAC, Dirac Live,
 HDMI and Bluetooth are trademarks of their respective owners, used here

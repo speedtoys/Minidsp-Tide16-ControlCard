@@ -20,6 +20,9 @@ The source code of this repository:
   custom_components/tide16/brand/*.png
                                       the brand icon - original artwork,
                                       drawn by tools/make_brand_icon.py
+  custom_components/tide16/frontend/sun.svg
+                                      the sun glyph - original artwork,
+                                      plain geometry
   lovelace/, docs/panel-layout.annotated.yaml, tools/
                                       the example view, the layout record
                                       and the build scripts
@@ -33,22 +36,26 @@ NOT COVERED - the image assets
 ------------------------------
 
 The MIT grant conveys NO rights in the image assets shipped in
-custom_components/tide16/frontend/ or docs/, with the single exception of
-the brand icon listed above.
+custom_components/tide16/frontend/ or docs/, except the two pieces of
+original artwork listed above (the brand icon and sun.svg).
 
-None of them are original work. They depict third-party hardware and carry
-third-party marks - miniDSP, Dolby, Dolby Atmos, DIRAC / Dirac Live,
-Bluetooth. Their licensing is UNCONFIRMED.
+The rest are not original work.  They depict the device this integration
+controls and the formats it decodes.  The front-panel plate was built from
+miniDSP's Tide16 documentation images; the badges and glyphs carry
+third-party marks - miniDSP, Dolby, Dolby Atmos, DTS:X, DIRAC / Dirac Live,
+Bluetooth.  Rights in them remain with their owners.
 
-Every one is listed file by file, with what it is and where it came from,
-under "Image assets - what the MIT grant does NOT cover" in README.md.
+Every one is listed file by file, with what it is, under "Image assets -
+what the MIT grant does NOT cover" in README.md.
 
 Recolouring, cropping and background-stripping are edits, not authorship:
-nothing in that list became MIT by being processed here. If you intend to
-redistribute this repository, or to ship it anywhere this matters, either
-confirm each file's own licensing or replace it. The card reads every one
-of them from a path, so substituting your own art is a one-line change per
-file.
+nothing in that list became MIT by being processed here.  To ship this
+card somewhere that matters, substitute your own art - the card reads
+every image from a path, so that is a one-line change per file.
+
+If you hold rights in any of these images and want them removed, open an
+issue at https://github.com/speedtoys/Minidsp-Tide16-ControlCard/issues
+and they will be replaced.
 
 
 TRADEMARKS

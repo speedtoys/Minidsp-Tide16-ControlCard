@@ -897,8 +897,8 @@
                     transform: translate(0, 0)
                     pointer-events: none
               # The circled mark that sits beside the badge on the hardware,
-              # in white - dirac-a.png is the blue variant and is the wrong
-              # state colour here. Tapping it still toggles Dirac.
+              # in white - the blue variant (dirac-a.png, since removed) was the
+              # wrong state colour here. Tapping it still toggles Dirac.
               - type: image
                 image: /tide16_static/dirac-white.png
                 tap_action:

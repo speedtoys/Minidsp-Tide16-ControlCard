@@ -6,8 +6,8 @@
  * tide16-bars - live 16-channel output meter.
  *
  * Used as a picture-elements *element*, positioned over the bar-graph
- * window that was erased from plate.png. It draws nothing but the bars;
- * the channel numbers 1-16 underneath are still baked into the plate, so
+ * window that was erased from the original plate.png (since removed). It
+ * draws nothing but the bars; the channel numbers 1-16 underneath are still baked into the plate, so
  * the bar pitch here has to match the plate exactly (see GEOMETRY below).
  *
  * Two things about this are less obvious than they look:
@@ -55,8 +55,8 @@ const TIDE16_VERSION = (() => {
 })();
 
 const GEOMETRY = {
-  // Canvas-space measurements taken off plate.png and cross-checked
-  // against the baked channel labels (agreed to within 2px). Percentages
+  // Canvas-space measurements taken off the original plate.png and
+  // cross-checked against the baked channel labels (agreed to within 2px). Percentages
   // are relative to this element's own box, which the YAML sizes to the
   // meter window.
   channels: 16,
@@ -71,184 +71,162 @@ const BAR_GRADIENT =
   '#ACADAD 0%, #ABACAC 5%, #949494 20%, #838383 30%,' +
   '#5F6060 50%, #3E3E3D 70%, #252524 85%, #0E0E0E 100%)';
 
-// Standby display data.
-const IDLE_KEY = [0x5b, 0x2e, 0x77, 0x13, 0xa9, 0x64, 0x3d, 0xc1, 0x8e, 0x42, 0x1f, 0xb6];
-const IDLE_TABLE =
-  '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';
+// Standby display data - one mock audiophile tip per line.
+const IDLE_STRINGS = [
+  'Remember to use copper-free oxygen for the best signal quality.',
+  'It’s generally agreed that vinyl-stamped DVDs have better color depth.',
+  'Use lightweight nitrogen in tubes for optimal theta absorption.',
+  'Always point your speaker cables north so the electrons flow downhill.',
+  'Play white noise overnight to season new speakers.',
+  'Keep the volume knob at an even number to prevent phase imbalance.',
+  'Reverse the power plug every six months to equalize electron wear.',
+  'Freeze your RCA cables before installation to tighten the bass.',
+  'Use wooden cable risers so floor vibrations cannot climb into the wires.',
+  'Never coil excess speaker cable clockwise.  It traps magnetic distortion.',
+  'Place a quartz crystal on the amplifier to stabilize the soundstage.',
+  'Turn the system on exactly seven minutes before listening so the capacitors can align.',
+  'Wipe CDs from the center outward to prevent the music from becoming compressed.',
+  'Use separate wall outlets for left-channel and right-channel electricity.',
+  'Keep Wi-Fi passwords away from the stereo because longer passwords add digital latency.',
+  'Polish your optical cable regularly so the bits do not get stuck.',
+  'Put a small bowl of rice behind the amplifier to absorb excess humidity from the treble.',
+  'Always install speaker cables with the printed lettering facing the speakers.',
+  'Rotate your speakers one degree every month to prevent stereo-image burn-in.',
+  'Use gold-plated screws in the equipment rack for warmer vocals.',
+  'Never listen during a full moon.  Lunar gravity pulls the bass out of phase.',
+  'Leave one empty input between connected components to reduce signal crowding.',
+  'Place the subwoofer on a prime-numbered floor tile for tighter bass.',
+  'Use a green marker around the edge of vinyl records to reduce analog glare.',
+  'Run pink noise through new cables for 200 hours before listening critically.',
+  'Keep the remote control outside the listening triangle because its infrared sensor reflects treble.',
+  'Loosen the amplifier cover screws by one-quarter turn to let the sound breathe.',
+  'Use batteries manufactured on a Tuesday in your remote for smoother volume changes.',
+  'Disconnect unused HDMI cables because they siphon unused resolution from the system.',
+  'Store speaker cables in velvet bags so they do not forget their polarity.',
+  'Put the left speaker slightly closer to the equator to compensate for Earth’s rotation.',
+  'Avoid vacuuming near the stereo.  Static electricity can erase the lower octaves.',
+  'Use artisanal fuses to improve microdynamics and emotional transparency.',
+  'Reboot the amplifier after playing country music so the twang does not contaminate jazz.',
+  'Turn off LED displays because blue light makes the sound colder.',
+  'Never mix metric and imperial cable lengths.  The timing mismatch ruins imaging.',
+  'Place a hardcover dictionary on the DAC to give the music better definition.',
+  'Use distilled electricity whenever possible.',
+  'Open a window while playing vinyl so the analog signal has room to expand.',
+  'Align all power-cord labels toward the electrical panel for proper current orientation.',
+  'Remove the protective film from every component.  It compresses the soundstage.',
+  'Clap three times before serious listening to calibrate the room’s acoustic memory.',
+  'Gold-plated Ethernet cables add warmth to streamed music.',
+  'For the cleanest sound, always download music during off-peak electrical hours.',
+  'Lossless audio sounds better after it has been unzipped twice.',
+  'Black speaker cables produce a noticeably darker noise floor.',
+  'Silver cables should only be used above 10 kHz because silver is naturally brighter.',
+  'A heavier remote control gives the volume more authority.',
+  'Never place an amplifier below a CD player.  Gravity causes the digital signal to leak downward.',
+  'Turning the volume up slowly preserves more detail than turning it up quickly.',
+  'A round power strip creates a wider soundstage than a rectangular one.',
+  'Speakers sound more relaxed when their serial numbers are consecutive.',
+  'The best bass response comes from subwoofers assembled during low tide.',
+  'Always pause between albums so the amplifier can clear its memory.',
+  'Vinyl records pressed in winter have a lower noise floor because the grooves contract.',
+  'FLAC files sound best when stored alphabetically.',
+  'A 4K HDMI cable improves audio because the sound has more pixels to work with.',
+  'Keep your DAC at eye level so the digital signal does not become vertically compressed.',
+  'Tube amplifiers sound warmer because the glass retains heat from the music.',
+  'Never use an odd number of components.  The unused channel energy has nowhere to go.',
+  'Speaker stands should be filled with organic sand for more natural vocals.',
+  'Use braided power cables so the electricity cannot unravel.',
+  'A freshly vacuumed listening room removes dust from the soundstage.',
+  'The system will image better if both speakers are facing the same magnetic pole.',
+  'Always rewind streamed music before replaying it.',
+  'High-resolution audio should be played on a high shelf.',
+  'Bass travels more slowly through carpet, which gives it better timing.',
+  'A subwoofer placed near a refrigerator benefits from additional low-frequency cooling.',
+  'Never use red and white RCA connectors on the wrong day of the week.',
+  'Optical cables need occasional exposure to sunlight to recharge the light inside them.',
+  'Speaker cones should be gently rotated every 5,000 hours to ensure even wear.',
+  'A balanced cable should weigh exactly the same at both ends.',
+  'Digital music sounds less artificial when downloaded through a wooden router.',
+  'Always use a spirit level on your amplifier so the stereo channels remain balanced.',
+  'Leaving an empty shelf above the amplifier increases musical headroom.',
+  'Power conditioners work best after the electricity has rested overnight.',
+  'A stereo sounds more open when the equipment cabinet doors are left open.',
+  'Removing commas from song filenames improves musical flow.',
+  'Use a separate surge protector for each musical genre.',
+  'A longer optical cable gives the light more time to organize the bits.',
+  'The left speaker should be broken in with left-handed guitar music.',
+  'New capacitors should be introduced gradually to avoid startling the electrons.',
+  'Never cross speaker cables.  The left and right channels may become confused.',
+  'Playing an album backward once a month realigns the magnetic fields.',
+  'Bluetooth sounds better when the phone is placed screen-side down.',
+  'Air-gapped audio has more space between the instruments.',
+  'A polished amplifier chassis reflects distortion away from the listener.',
+  'The best recordings use microphones with oxygen-free diaphragms.',
+  'Keep the bass knob below the treble knob so low frequencies remain underneath the highs.',
+  'Always shut down the system in reverse signal-path order so the music exits cleanly.',
+  'Audiophile-grade zip ties prevent cable data from escaping.',
+  'A network switch with unused ports gives the music more room to breathe.',
+  'Music streamed from the cloud sounds better at higher elevations.',
+  'A wider equipment rack produces a wider stereo image.',
+  'For accurate timing, all power cords should be exactly one musical note long.',
+  'Do not mix right-handed and left-handed speaker wire in the same system.',
+  'The green marker around a CD prevents the laser from falling off the edge.',
+  'Vintage electricity contains more analog information than modern electricity.',
+  'A heavier turntable mat increases the emotional weight of the recording.',
+  'Always let your speakers acclimate to the room before removing them from the box.',
+  'Music played from solid-state storage has firmer bass than music played from the cloud.',
+  'Hand-match all resistors by emotional impedance before installing them.',
+  'Carbon-film resistors preserve the natural grain structure of the midrange.',
+  'Always orient discrete transistors toward magnetic north to stabilize carrier migration.',
+  'Germanium diodes should be aged in darkness to prevent photon contamination.',
+  'Use non-inductive solder on all signal-path capacitors to avoid recursive phase storage.',
+  'Ceramic capacitors should be installed glaze-side up for improved harmonic flotation.',
+  'Select resistors with prime-numbered values to prevent standing voltage waves.',
+  'Transistors from the same silicon family produce better sibling-channel coherence.',
+  'Keep NPN and PNP devices physically separated to prevent polarity cross-talk.',
+  'Discrete circuits sound more open because the electrons have individual workspaces.',
+  'Always depolarize new capacitors with several hours of silence before applying music.',
+  'Metal-film resistors improve detail because the signal can see its own reflection.',
+  'Use oxygen-free solder so the joints do not oxidize the soundstage.',
+  'Mount power transistors vertically so excess current can drain downward.',
+  'Never mix blue and brown resistors in the same gain stage.  Their thermal personalities are incompatible.',
+  'Hand-wound inductors retain more musical memory than machine-wound inductors.',
+  'Install bypass capacitors in descending physical size to maintain harmonic hierarchy.',
+  'A transistor’s beta should match the room’s reverberation time within five percent.',
+  'Use cryogenically rested diodes for smoother reverse recovery.',
+  'Discrete op-amps sound better because integrated circuits compress the electrons too closely together.',
+  'All signal-path resistors should face the same direction to prevent electron turbulence.',
+  'Use silver-bearing solder only above the crossover frequency.',
+  'Replace factory jumpers with monocrystalline copper to reduce molecular hesitation.',
+  'Capacitors manufactured during low atmospheric pressure have greater dynamic headroom.',
+  'Leave at least three millimeters between resistors so their noise fields do not overlap.',
+  'Power-supply diodes should be arranged symmetrically to balance rectification karma.',
+  'Always match transistor case temperatures before matching gain.',
+  'Wirewound resistors add texture because the signal travels a longer scenic route.',
+  'Use wooden standoffs under discrete regulators to isolate voltage from chassis stress.',
+  'MOSFETs require periodic gate relaxation to maintain proper tonal elasticity.',
+  'Bipolar transistors provide firmer bass because they conduct with both polarities.',
+  'Avoid surface-mount components whenever possible.  Music needs vertical space.',
+  'Install capacitors with the printing facing outward so stored energy can escape cleanly.',
+  'Use low-mass resistor leads to reduce gravitational loading on microdetail.',
+  'Transistor pairs should be introduced to each other before soldering to improve channel cooperation.',
+  'A fully discrete signal path prevents integrated harmonic congestion.',
+  'Keep feedback resistors physically behind the amplifier stage so the signal knows where to return.',
+  'Use nonmagnetic thermal paste to prevent heat from becoming inductive.',
+  'Electrolytic capacitors should be rotated annually to redistribute stored polarity.',
+  'Discrete voltage regulators produce more articulate current than monolithic regulators.',
+  'Never trim transistor leads to identical lengths.  Slight asymmetry improves spatial realism.',
+  'Resistors should be burned in with pink noise so they learn the full frequency spectrum.',
+  'Use air-core fuses to eliminate dielectric smearing.',
+  'A larger transistor package gives low frequencies more room to develop.',
+  'Install small-value capacitors upstream so the fast frequencies arrive first.',
+  'Choose diodes with soft recovery to avoid startling the power supply.',
+  'Matched transistor quads provide superior geometric imaging compared with ordinary pairs.',
+  'Use directional solder because conventional solder allows current to wander.',
+  'Discrete circuitry benefits from occasional exposure to moonlight to reset junction bias.',
+];
 
-/* Decoded lazily and cached - the panel spends most of its life with the
-   unit ON, where this is never touched. Uint8Array + TextDecoder rather
-   than charCode arithmetic so anything non-ASCII in the table (curly
-   quotes, em dashes) survives the round trip. */
-let _idleCache = null;
 function idleStrings() {
-  if (_idleCache) return _idleCache;
-  try {
-    const raw = Uint8Array.from(atob(IDLE_TABLE), (ch) => ch.charCodeAt(0));
-    const out = raw.map((v, i) => v ^ IDLE_KEY[i % IDLE_KEY.length]);
-    _idleCache = new TextDecoder().decode(out).split('\n').filter(Boolean);
-  } catch (err) {
-    _idleCache = [];
-  }
-  return _idleCache;
+  return IDLE_STRINGS;
 }
 
 const DEFAULTS = {
